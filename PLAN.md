@@ -1,4 +1,4 @@
-# PLAN.md: 6-week AI engineering roadmap
+# PLAN.md: AI engineering roadmap (Week 0 Python + 6 weeks)
 
 **Rule for every unit:** Concept → build by hand → library → measure → write it down.
 **Unit sizes:** `[S]` 15–30 min · `[M]` about 45 min · `[L]` about 90 min. There are no dates: do units in order, at whatever pace you have.
@@ -6,11 +6,28 @@
 
 ---
 
+## Week 0: Python for AI engineering (5 weekdays + 2 weekend days)
+**Outcome:** fluent in the Python that AI code relies on. Full unit list, exercises and interview questions: [`learn/w0/README.md`](learn/w0/README.md).
+
+| Day | Theme | Units |
+|---|---|---|
+| Mon | Memory, mutability and the data model: mutable vs immutable, pass-by-object-reference, shallow vs deep copy, GC and reference counting, dunder methods, `@dataclass` vs Pydantic | W0.1–W0.5 |
+| Tue | Concurrency: `async`/`await`, event loop, `gather`, `TaskGroup`, `Semaphore`, `timeout`, GIL, thread vs process pools, `to_thread`, `asyncio.Queue` | W0.6–W0.10 |
+| Wed | Iterators, generators and streaming: `yield`, async generators (token streaming), `itertools` (`islice`, `chain`, `batched`) | W0.11–W0.13 |
+| Thu | Functions, decorators and context managers: closures, `wraps`, `@retry` and `@tool` decorators, `lru_cache`, `with` / `async with` / `contextmanager` | W0.14–W0.18 |
+| Fri | Types, errors and packaging: `TypedDict`, `Protocol` (multi-provider), custom exceptions, `raise from`, `ExceptionGroup`, `uv` / Poetry / venv, `pyproject.toml` | W0.19–W0.21 |
+| Sat | Rest of the AI-engineer toolkit: pytest + pytest-asyncio + respx, logging + `contextvars`, **FastAPI** (DI, SSE streaming, lifespan, settings), ruff/mypy, pathlib/json/datetime/numpy | W0.22–W0.26 |
+| Sun | **Mini-project `async-fetch-service`** (FastAPI + async + Pydantic + decorators + tests) and a review quiz | W0.27–W0.28 |
+
+- ✅ **Self-check:** answer the 10 interview questions at the end of `learn/w0/README.md`.
+
+---
+
 ## Week 1: Async Python and LLM calls
 **Outcome:** I can call LLMs reliably, concurrently and cheaply, and explain what happens on the wire.
 
-- [ ] **W1.1 [M] Event loop basics:** coroutines, `await`, I/O-bound vs CPU-bound. Exercise: fetch 20 URLs one after another, then concurrently, and time both.
-- [ ] **W1.2 [M] Structured concurrency:** `asyncio.gather` vs `TaskGroup`, error propagation, cancellation, `asyncio.timeout`.
+- [ ] **W1.1 [S] Async recap (from Week 0):** event loop, I/O-bound vs CPU-bound. Re-run your Week 0 sequential-vs-concurrent timing against a real API.
+- [ ] **W1.2 [S] Structured concurrency recap:** `gather` vs `TaskGroup`, cancellation, `asyncio.timeout`, now applied to LLM calls.
 - [ ] **W1.3 [M] Limiting load:** `Semaphore` (concurrency) **and** a token bucket written by hand (requests per minute). Why one isn't enough.
 - [ ] **W1.4 [S] Retries:** exponential backoff + jitter; which errors to retry (429, 5xx, timeouts) and which to fail fast on (400, 401).
 - [ ] **W1.5 [M] LLM basics:** tokens, context window, pricing, stop reasons, usage fields, sampling. Count tokens for a real job description.

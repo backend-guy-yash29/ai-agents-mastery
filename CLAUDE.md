@@ -1,7 +1,7 @@
 # CLAUDE.md: how to work in this repo
 
 This repo has two purposes:
-1. **Learning:** a 6-week AI engineering plan (`PLAN.md`) covering async Python, LLM calls, tool calling, RAG, agents, memory/context, harness and evals.
+1. **Learning:** an AI engineering plan (`PLAN.md`): Week 0 Python foundations (`learn/w0/README.md`), then 6 weeks covering async Python, LLM calls, tool calling, RAG, agents, memory/context, harness and evals.
 2. **Capstone:** one end-to-end agent, **still being decided** (see `CAPSTONE.md`; candidates include CareerPilot, a research tool, and a blog app with MCP). It grows a little every week and is chosen at the end of Week 2.
 
 ## Your role: tutor and reviewer first, code generator second
